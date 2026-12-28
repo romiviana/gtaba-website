@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Buenos Aires · Un proyecto de Sebastian Viana</title>
+<meta name="description" content="¿Te imaginás jugar en tu barrio? Conocé Buenos Aires, el videojuego que está creando Sebastian Viana, y contale qué esquina te gustaría ver en el mapa.">
+<style>
+html{background:#000}
+#loader{display:none}
+.loading #loader{
+ display:block;position:fixed;inset:0;z-index:100;background:#000;pointer-events:none;
+ -webkit-mask-image:radial-gradient(circle at center,transparent var(--iris,-2px),#000 calc(var(--iris,-2px) + 2px));
+ mask-image:radial-gradient(circle at center,transparent var(--iris,-2px),#000 calc(var(--iris,-2px) + 2px))
+}
+</style>
+<script>
+if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loading')
+setTimeout(()=>document.documentElement.classList.remove('loading'),3500)
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@90..100,400..900&amp;family=Newsreader:ital,opsz,wght@1,6..72,400&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="community.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="cinema.css">
+<div id="loader" role="status" aria-label="Cargando Buenos Aires"></div>
+<header><div id="progress"></div>
+<a href="#inicio" aria-label="Buenos Aires, inicio" class="logo">BA<i>//</i></a>
+<nav id="navigation"><a href="#inicio">Inicio</a><a href="#juego">El juego</a><a href="#viaje">La ciudad</a><a href="#comunidad">Seguir el proyecto</a></nav><button aria-controls="navigation" id="menu" aria-expanded="false">Menú +</button>
+<span class="state">En desarrollo</span>
+<button id="listen" type="button" aria-label="Activar sonido" aria-pressed="false" title="Activar sonido"><i></i><i></i><i></i><i></i><i></i></button>
+<button id="motion" aria-label="Pausar animaciones">Ⅱ</button>
+</header>
+<main>
+<div class="panorama">
+<canvas class="river" aria-hidden="true"></canvas>
+<section id="inicio">
+<div class="screen">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="signature" aria-hidden="true">Un proyecto de <em>Sebastian Viana</em></div>
+<a class="opening" aria-label="GTA Argentina. ¿Te imaginás jugar en tu barrio? Descubrí el proyecto" href="#juego">
+<h1><strong role="img" aria-label="GTA Argentina">
+<svg viewBox="0 0 350 100" aria-hidden="true">
+<defs><linearGradient id="argentina" x2="0%" y2="100%">
+<stop offset="33.33%" stop-color="#84c4ed"/><stop offset="33.33%" stop-color="white"/>
+<stop offset="66.67%" stop-color="white"/><stop offset="66.67%" stop-color="#84c4ed"/>
+</linearGradient>
+<linearGradient id="flash"><stop stop-color="#72b8ff" stop-opacity="0"/><stop offset=".48" stop-color="#83caff" stop-opacity=".45"/><stop offset=".55" stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="letters"><use href="#letterG"/><use href="#letterT"/><use href="#letterA" clip-rule="evenodd"/><use href="#letterR" clip-rule="evenodd"/></clipPath></defs>
+<path id="letterG" fill="currentColor" d="M101 32H72Q69 23 53 23Q28 23 28 50T53 77Q71 77 75 64H52V44H102V98H82L80 89Q69 100 49 100Q0 100 0 50T53 0Q94 0 101 32Z"/>
+<path id="letterT" fill="currentColor" d="M123 2H217V26H184V98H156V26H123Z"/>
+<path id="letterA" clip-rule="evenodd" fill="url(#argentina)" fill-rule="evenodd" d="M226 98 264 2H302L340 98H310L304 81H262L256 98ZM283 25 270 59H296Z"/>
+<path id="letterR" fill="#84c4ed" fill-rule="evenodd" clip-rule="evenodd" d="M324 2H338Q349 2 349 12Q349 19 343 21L350 32H341L335 22H332V32H324ZM332 9V16H338Q341 16 341 12.5T338 9Z"/>
+<g clip-path="url(#letters)"><rect id="shine" x="0" width="130" height="100" fill="url(#flash)"/></g></svg></strong> <span>¿Te imaginás jugar en tu barrio?</span></h1>
+<svg width="26" height="40" viewBox="0 0 26 40" aria-hidden="true"><path d="M13 1v36m-10-10 10 10 10-10" fill="none" stroke="currentColor"/></svg>
+</a></div></section>
+<section id="juego">
+<div class="tag">01 &nbsp; / &nbsp; El juego</div>
+<div class="city-title">
+<h2><b>Buenos</b> <b>Aires</b><br><span>se juega.</span></h2>
+
+</div>
+<div class="intro-copy">
+<p>Arrancás una partida. Doblás en la esquina del kiosco y reconocés la plaza donde jugabas de chico. Ya sabés cómo llegar a casa sin abrir el mapa.</p>
+<p class="project-note">Esa es la idea detrás de <em>Buenos Aires</em>, el videojuego que está creando Sebastian Viana.</p>
+<div class="actions"><a class="cta" href="#comunidad">Seguir el proyecto ↓</a><a href="#viaje">Recorrer la ciudad ↓</a></div>
+</div>
+</section>
+<div id="memory">
+<div class="memory-stage">
+<p>Pasaste toda tu vida jugando <em>en otras ciudades.</em></p>
+<p>Los Ángeles. <em>Nueva York.</em> Miami.</p>
+<p>Ahora imaginá jugar <em>en la tuya.</em></p>
+</div></div>
+</div>
+<div id="viaje" aria-label="Recorrido tridimensional de Buenos Aires">
+<div class="stage">
+<div id="streetMap" aria-hidden="true"></div>
+<canvas id="lights" aria-hidden="true"></canvas><canvas id="model" tabindex="0" aria-label="Vuelo turístico. Arrastrá horizontalmente o usá las flechas para girar."></canvas>
+<div class="tour-title"><div class="tag" id="stopIndex">02 · La ciudad</div>
+<h2 id="locationName">Teatro Colón</h2>
+<p id="landmark"></p>
+<span id="distance"></span></div>
+<div class="explore">
+<button id="findPlace" aria-haspopup="dialog">Buscar mi barrio ↗</button>
+<button id="resumeTour" hidden>Volver al recorrido</button>
+</div>
+<div class="camera"><button aria-label="Girar a la izquierda" id="leftCam">↶</button><button id="resetCam">Centrar</button><button aria-label="Girar a la derecha" id="rightCam">↷</button></div>
+<div class="tour-bottom">
+<input type="range" min="0" max="1000" value="0" id="travel" aria-label="Avanzar por el recorrido">
+<div id="stops"></div>
+<small id="mapNote"></small>
+<small id="creditsMap" hidden><a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></small>
+</div></div></div>
+<dialog id="places" aria-labelledby="placeQuestion">
+<form method="dialog"><button aria-label="Cerrar" class="dismiss">×</button></form>
+<div class="tag">Buenos Aires · 48 barrios</div>
+<h2 id="placeQuestion">¿Dónde arrancaría tu partida?</h2>
+<input type="search" id="queryPlace" aria-label="Buscar barrio" placeholder="Escribí tu barrio" autocomplete="off" autofocus>
+<div id="matches"></div>
+<small>Exploración geográfica. Los barrios del juego todavía no están confirmados.</small>
+</dialog>
+<div class="districts" aria-hidden="true"><div class="belt"></div></div>
+<section id="historias" aria-labelledby="storiesTitle">
+<div class="tag">Historias de barrio</div>
+<h2 id="storiesTitle">¿A dónde irías primero?</h2>
+<ul class="moments">
+<li><span>Día de clásico</span><strong>Faltan cinco minutos para el partido y vos, a una cuadra de la cancha, negociando con el trapito.</strong></li>
+<li><span>San Telmo</span><strong>Es domingo y Defensa está llena de puestos. Por suerte, te acordás de un pasaje.</strong></li>
+<li><span>Caballito</span><strong>Te dicen «nos vemos en el parque». Ya sabés en qué banco de Parque Rivadavia.</strong></li>
+</ul>
+<p>Estas escenas son para imaginar. Los barrios y las misiones del juego todavía no están confirmados.</p>
+</section>
+<section id="comunidad">
+<canvas id="signals" aria-hidden="true"></canvas>
+<div class="tag">03 &nbsp; / &nbsp; Comunidad</div>
+<h2>¿Qué esquina <em>no puede faltar?</em></h2>
+<div class="follow">
+<div><p>¿El potrero donde jugabas después del cole? ¿La pizzería a la que siempre volvés? Sumate al Discord de Seba y contá qué lugar irías a buscar primero.</p>
+<p class="invitation">Seguí a Seba para ver cómo va tomando forma el juego. Todavía no hay fecha de lanzamiento.</p>
+<a id="reminder" download="Buenos-Aires.ics">Recordarme volver en 30 días ↓</a>
+<small id="calendarNote">Descargá el recordatorio y abrilo en tu calendario.</small></div>
+<div id="socials" aria-label="Redes sociales">
+<a href="https://www.instagram.com/sebaviana1" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span><small>@sebaviana1</small></a>
+<a href="https://www.tiktok.com/@sebaviana" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v12a4 4 0 1 1-4-4M14 3h3a5 5 0 0 0 5 5v3a9 9 0 0 1-5-1.6V15a7 7 0 1 1-7-7v3"/></svg><span>TikTok</span><small>@sebaviana</small></a>
+<a href="https://tr.ee/6Z912pcrMR" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4"/><path d="M10 9l5 3-5 3Z" fill="currentColor" stroke="none"/></svg><span>YouTube</span><small>Videos y avances</small></a>
+<a href="https://kick.com/sebaviana" target="_blank" rel="noopener noreferrer"><svg class="channel-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5v6h3V6h3V3h6v6h-3v2h-3v2h3v2h3v6h-6v-3h-3v-3H8v6H3Z"/></svg><span>Kick</span><small>En vivo con Seba</small></a>
+</div></div>
+<div class="connections" id="connections" aria-label="Comunidad y apoyo">
+<a href="https://discord.com/invite/s9de8AtsnK" target="_blank" rel="noopener noreferrer"><small>Sumate a la comunidad</small><strong><svg class="channel-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5a19 19 0 0 0-4 1.3A21 21 0 0 0 1.6 17a15 15 0 0 0 5.5 2.6L9 17m6 0 1.9 2.6a15 15 0 0 0 5.5-2.6 21 21 0 0 0-2.9-10.7 19 19 0 0 0-4-1.3M6 7.5q6-2 12 0M6.5 16q5.5 3 11 0"/><g fill="currentColor" stroke="none"><ellipse cx="8.4" cy="12.5" rx="1.55" ry="1.95"/><ellipse cx="15.6" cy="12.5" rx="1.55" ry="1.95"/></g></svg>Discord</strong><span aria-hidden="true">↗</span></a>
+<a href="https://cafecito.app/sebaviana" target="_blank" rel="noopener noreferrer"><small>Apoyá el desarrollo</small><strong><svg class="channel-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M2 22h17"/><g class="steam"><path d="M7 6c-2-2 2-2 0-4M12 6c-2-2 2-2 0-4"/></g></svg>Cafecito</strong><span aria-hidden="true">↗</span></a>
+</div>
+</section>
+</main>
+<footer>
+<section id="beyond" aria-label="Más allá de la General Paz">
+<div class="outro"><canvas id="country" aria-hidden="true"></canvas>
+<div class="outro-text"><h2>¿Y si el mapa<br><em>no termina en CABA?</em></h2>
+<a href="#comunidad" class="follow-link">Seguir el proyecto <span>↑</span></a></div>
+<div class="film-title"><strong>Buenos Aires</strong><span>Un proyecto de Sebastian Viana</span><a href="#comunidad">Seguir el proyecto ↑</a></div>
+</div></section>
+<div class="terminal">
+<div class="terminal-head"><span><b>BA //</b> Buenos Aires, AR</span><time id="ba-time" aria-label="Hora en Buenos Aires"></time></div>
+<div class="route" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<a id="conditions" href="https://open-meteo.com/" target="_blank" rel="noopener" hidden></a>
+</div>
+<div class="credits"><span>Creado por <b>Sebastian Viana</b></span>
+<a href="#viaje">La ciudad ↑</a><a href="#inicio">Ir al inicio ↑</a></div>
+</footer>
+<script src="app.js"></script>
+<script src="cinema.js"></script>
+<script src="scene.js"></script>
+<script src="community.js"></script>
+<script src="motion.js"></script>
+<script src="atmosphere.js"></script>
+<script src="districts.js"></script>
+<script src="monuments.js"></script>
+<script src="city.js"></script><script src="water.js"></script><script src="river.js"></script>
+
+<script src="beyond.js"></script>
+<audio id="score" loop preload="none"></audio><script src="soundscape.js"></script>
+</html>
+
+
+

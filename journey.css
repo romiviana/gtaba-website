@@ -1,0 +1,64 @@
+[hidden]{display:none!important}
+#conditions{display:inline-block;font-size:12px;color:#cbdaee}
+#lights{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#streetMap{filter:brightness(calc(.77 + var(--day,0)*.44)) saturate(.86)}
+.stage[data-mode=place] .camera{visibility:hidden}
+#streetMap .maplibregl-canvas-container{width:100%;height:100%;touch-action:none}
+.explore{position:absolute;display:flex;gap:7px;left:var(--pad);bottom:calc(3% + 128px)}
+.stage:not([data-mode=tour]) .explore{bottom:calc(3% + 70px)}
+.stage:not([data-mode]) .explore{bottom:calc(3% + 128px)}
+.explore button{background:#050f21ed;border:1px solid #ffffff47;padding:0 15px;min-height:42px;border-radius:32px;font-size:13px}
+.explore #findPlace,.explore button:hover{background:#fff;color:#050b14}
+.tour-bottom.compact :is(#travel,#stops){display:none}
+#places{background:#050e1dfc;color:white;border:1px solid #ffffff30;border-radius:20px;padding:clamp(22px,4vw,40px);width:min(92vw,570px);box-shadow:0 30px 120px #000b}
+#places::backdrop{background:#000a;backdrop-filter:blur(9px)}
+#places h2{font-size:clamp(24px,4vw,36px);text-transform:none}
+#places .tag{margin-bottom:20px}
+.dismiss{position:absolute;right:15px;top:12px;font:28px Arial;width:44px;height:44px}
+#queryPlace{background:#010510;color:white;padding:14px;border:1px solid #50607a;border-radius:10px;width:100%;margin:20px 0;font:16px var(--sans)}
+#matches{max-height:min(34svh,340px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;overscroll-behavior:contain}
+#matches button{text-align:left;border-bottom:1px solid #ffffff20;padding:12px 4px;font-size:15px}
+#matches button:hover,#matches button:focus{background:#163352}
+#matches button:focus{outline-offset:-2px}
+#places small{display:block;margin-top:20px}
+#beyond{padding:0;height:310svh;border:0;position:relative;background:#000}
+.outro{height:100svh;position:sticky;top:0;overflow:hidden}
+#country{width:100%;height:100%;position:absolute;inset:0}
+.outro-text{position:absolute;left:var(--pad);top:50%;transform:translateY(calc(-40% - 10% * var(--end,0)));opacity:var(--end,0);text-shadow:0 2px 22px black}
+.outro-text h2{font-size:clamp(30px,4.4vw,72px);text-transform:none}
+.outro-text em{font:italic 400 1em var(--italic)}
+.outro-text .follow-link{margin-top:30px;text-shadow:none}
+.paused #beyond{height:auto}
+.paused .outro{position:relative}
+@media(max-width:760px){
+ .explore button{font-size:12px;min-height:40px;padding:0 11px}
+ .explore{gap:5px;flex-wrap:wrap;right:var(--pad)}
+ .stage .camera{top:calc(5% + 121px);bottom:auto;left:var(--pad);right:auto}
+ .stage[data-mode=tour] .explore,.stage:not([data-mode]) .explore{bottom:calc(3% + 129px)}
+ .outro-text{top:74%;right:var(--pad);text-align:center}
+ .outro-text .follow-link{margin-top:18px}
+}
+@media(max-height:570px){
+ .stage .camera{left:auto;right:var(--pad);top:3%;bottom:auto}
+ .explore button{font-size:11px;min-height:32px;padding:0 8px}
+ .stage[data-mode=tour] .explore,.stage:not([data-mode]) .explore{bottom:calc(3% + 96px)}
+ .outro-text{top:50%}
+}
+.panorama{padding-bottom:100svh}
+#viaje{margin-top:-100svh;position:relative;background:transparent}
+#juego:after{background:linear-gradient(transparent 40%,#01081466 70%,transparent)}
+html:not(.paused) #viaje .stage{animation:none;clip-path:none;mask-image:linear-gradient(to bottom,transparent calc(25% - var(--emerge,1)*60%),black calc(66% - var(--emerge,1)*66%))}
+#viaje .stage>div:not(#streetMap){opacity:clamp(0,calc(var(--emerge,1)*3 - 2),1)}
+#viaje .stage #model{opacity:var(--emerge,1)}
+#viaje .stage:after{opacity:var(--emerge,1)}
+#viaje .stage:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(103deg,transparent 0 18px,#c9e9ff33 19px,transparent 20px 54px);mask-image:repeating-linear-gradient(0deg,transparent 0 70px,black 75px,transparent 91px);opacity:var(--rain,0);animation:rainFall .9s linear infinite}
+@keyframes rainFall{to{mask-position:0 182px}}
+@media(max-width:760px){.explore{max-width:88vw}.stage[data-mode=tour] .explore button{font-size:11px;padding-inline:9px}}@media(max-width:760px) and (min-height:571px){
+ .outro-text{top:76%}
+ .outro-text h2{font-size:clamp(26px,7vw,40px)}
+}
+@media(max-width:760px) and (max-height:570px){
+ .outro-text{right:auto;text-align:left;max-width:45%}
+ .outro-text h2{font-size:clamp(18px,3.9vw,29px)}
+ .outro-text .follow-link{font-size:12px;padding:11px 14px;gap:6px}
+}
