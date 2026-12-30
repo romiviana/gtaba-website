@@ -1,0 +1,23 @@
+/* Navigation and essential text remain available throughout the experience. */
+header{visibility:visible;transform:none;z-index:20}
+header,header.visible{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:0 1px 6px #000,0 2px 12px #0009}
+@media(max-width:900px){
+ nav,nav.open{background:transparent;border-bottom:0}
+}
+[hidden]{display:none!important}
+.skip-content{position:fixed;top:8px;left:12px;z-index:100000;padding:12px 20px;background:white;color:#061323;transform:translateY(-160%)}
+.skip-content:focus{transform:none}
+.fallback-note{padding:90px var(--pad) 20px;max-width:none}
+#community-question{opacity:1;transform:none;filter:none}
+html:not(.js) #listen,html:not(.js) #motion,html:not(.js) #menu{display:none}
+html:not(.js) nav{display:flex;position:static;flex-wrap:wrap;width:auto;padding:0;gap:8px 16px}
+html:not(.js) header{flex-wrap:wrap;position:relative}
+html:not(.js) .film-title{display:none}
+html:not(.js) #country{display:none}
+html:not(.js) #beyond .outro-text{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Barras ocultas temporalmente. */
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+#progress{display:none}

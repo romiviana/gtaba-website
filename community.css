@@ -1,0 +1,120 @@
+﻿.follow small{color:var(--muted);font-size:14px;line-height:1.55;max-width:60ch}
+#reminder{display:inline-block;color:var(--sky);padding:14px 0;margin-top:12px;text-decoration:underline;text-underline-offset:5px}
+.follow small{display:block}
+#socials a{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding:18px 0;font-size:clamp(18px,1.5vw,23px);font-weight:650;letter-spacing:-.025em}
+#socials a:after{content:"↗";color:var(--sky);transition:transform .2s}
+
+#socials a:hover{color:var(--sky)}
+#socials a small{margin-left:auto;font-weight:400;letter-spacing:0;text-align:right}
+#socials>small{padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:700px){
+#socials a{gap:8px}
+#socials a small{font-size:13px}
+}
+.terminal{background:#09182f;color:#ffffff;padding:24px var(--pad)}
+.terminal-head{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.terminal-head{font-variant-numeric:tabular-nums}
+.terminal-head b{font:900 22px var(--sans);letter-spacing:-.08em;margin-right:14px}
+#ba-time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.credits{padding:34px var(--pad);font-size:14px;flex-wrap:wrap}
+.credits a:hover{color:var(--sky)}
+.credits b{margin-left:4px}
+@media(max-width:800px){
+.terminal-head b{display:block;margin-bottom:5px}
+.credits span{width:100%}
+.credits a:last-child{margin-left:auto}
+}
+.credits span{margin-right:auto}
+@media(max-width:800px){.credits{gap:16px}}
+
+
+.invitation{margin-top:18px}
+.districts{overflow:hidden;background:#09182f;padding:15px 0}
+.belt,.belt span{display:flex;width:max-content;align-items:center}
+.belt{animation:neighborhoods 52s linear infinite}
+.belt span{font-size:clamp(14px,1.2vw,18px);text-transform:uppercase;font-weight:700}
+.belt span:after{content:"";width:5px;height:5px;border-radius:50%;margin:0 2.2em;background:currentColor}
+@keyframes neighborhoods{to{transform:translateX(-50%)}}
+#historias{background:radial-gradient(ellipse at 90% 20%,#0a1b36,transparent 65%)}
+#historias h2,.terminal-main h2{font-size:clamp(1.85rem,4vw,3.5rem);text-transform:none}
+.moments{list-style:none;margin:32px 0 18px;padding:0;border-bottom:1px solid var(--line)}
+.moments li{display:grid;grid-template-columns:22% 1fr;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:26px 0}
+.moments span{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.moments strong{font-size:clamp(18px,1.75vw,26px);font-weight:550;line-height:1.3;letter-spacing:-.02em;text-wrap:pretty;transition:transform .45s}
+#historias p{font-size:14px;color:var(--muted);max-width:65ch}
+@media(hover:hover){
+ html:not(.paused) .moments li:hover{background:radial-gradient(ellipse at var(--light,50%) 50%,#ffffff12,transparent 65%)}
+ html:not(.paused) .moments li:hover strong{transform:translateX(6px)}
+}
+.terminal{padding-block:clamp(28px,4vw,58px)}
+.route{position:relative;display:flex;justify-content:space-between;align-items:center;margin:36px 0}
+.route:before,.route:after{content:"";position:absolute;background:currentColor}
+.route:before{height:2px;width:100%;opacity:.45}
+.route i,.route:after{width:12px;height:12px;border-radius:50%;border:2px solid white}
+.route i{background:#09182f;z-index:1}
+.route:after{left:0;z-index:2;box-shadow:0 0 14px #ffffff80;animation:ride 10s ease-in-out infinite}
+@keyframes ride{0%,6%{left:0}22%,28%{left:calc(25% - 3px)}47%,53%{left:calc(50% - 6px)}72%,78%{left:calc(75% - 9px)}94%,100%{left:calc(100% - 12px)}}
+.terminal-main{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.terminal-main em{font:italic 400 1em var(--italic);color:#cdd9eb}
+@media(max-width:700px){.moments li{grid-template-columns:1fr;gap:8px;padding:20px 0}}
+
+/* Comunidad */
+section#comunidad{
+ --tail:clamp(128px,18vh,208px);
+ padding-bottom:var(--tail);
+ background:radial-gradient(ellipse at 78% 44%,#0c2344aa,transparent 54%),linear-gradient(#000,#030913 66%,#000);
+ border-top:0
+}
+#signals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#comunidad h2 em{font:italic 400 1.06em/1 var(--italic);color:#deebfc}
+#comunidad .follow{animation:none;align-items:center;gap:clamp(28px,5vw,100px)}
+#comunidad .follow.show>div:first-child{animation:socialIn .85s .05s backwards}
+#socials{border-bottom:1px solid var(--line)}
+#socials a{padding:clamp(18px,2vw,28px) 12px;gap:15px}
+#socials a:before{background:radial-gradient(ellipse 55% 140% at var(--light,50%) 70%,#8bbfff35,transparent)}
+#socials a:after{font-size:20px;opacity:.6;transition:transform .45s,opacity .35s}
+.channel-icon{flex:none;transition:transform .55s cubic-bezier(.2,.85,.25,1),filter .55s}
+#socials a span{transition:transform .5s cubic-bezier(.17,.9,.23,1)}
+#socials a small{transition:color .45s}
+#socials a:is(:hover,:focus-visible,:active) span{transform:translateX(5px)}
+#socials a:is(:hover,:focus-visible,:active) small{color:white}
+#socials a:is(:hover,:focus-visible,:active):after{transform:translate(3px,-4px);opacity:1}
+#comunidad a:is(:hover,:focus-visible,:active) .channel-icon{transform:scale(1.13) rotate(-6deg);filter:drop-shadow(0 0 9px #91c7ffb3)}
+.connections{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,28px);margin-top:clamp(44px,6vw,82px)}
+.connections a{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;
+ min-height:clamp(142px,13vw,206px);padding:clamp(22px,3.2vw,54px);
+ border-radius:18px;border:1px solid #a8ceff35;
+ background:linear-gradient(115deg,#0b1729ee 15%,#0b1b3280 75%,#17294366);
+ box-shadow:inset 0 1px 0 #ffffff0c,0 12px 35px #0003;
+ transition:border-color .55s,box-shadow .55s,transform .55s cubic-bezier(.2,.8,.25,1)
+}
+.connections a:before,.connections a:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.connections a:before{opacity:.66;background:radial-gradient(ellipse 58% 110% at var(--light,85%) var(--ly,70%),#5fa5fe44,transparent);transition:opacity .4s}
+.connections a:after{background:linear-gradient(110deg,transparent 35%,#b8deff16 50%,transparent 65%);transform:translateX(-105%)}
+.connections a:is(:hover,:focus-visible,:active){border-color:#afdaff99;box-shadow:0 16px 45px #0008,inset 0 0 38px #367cbd26;transform:translateY(-4px)}
+.connections a:is(:hover,:focus-visible,:active):before{opacity:1}
+.connections a:is(:hover,:focus-visible):after{transform:translateX(105%);transition:transform 1.05s}
+.connections small{color:#d1ddf0;font-size:clamp(13px,1vw,15px)}
+.connections strong{display:flex;align-items:center;gap:13px;font-size:clamp(25px,2.45vw,38px);line-height:1.15;letter-spacing:-.045em}
+.connections .channel-icon{width:1em;height:1em}
+.connections span{position:absolute;right:7%;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #d5eaff69;display:grid;place-items:center;font-size:21px;transition:background .35s,color .35s,transform .45s}
+.connections a:is(:hover,:focus-visible,:active) span{background:white;color:#06132c;transform:translate(2px,calc(-50% - 2px))}
+.connections a:is(:hover,:focus-visible) .steam{animation:steam 1.6s ease-in-out infinite}
+@keyframes steam{50%{opacity:.35;transform:translateY(-1.8px)}}
+@keyframes socialIn{from{opacity:0;transform:translateY(20px);filter:blur(4px)}}
+#comunidad a.introduce{animation:socialIn .78s cubic-bezier(.2,.8,.24,1) var(--delay,0s) backwards}
+#comunidad a:focus-visible{outline:2px solid white;outline-offset:4px;animation:none}
+@media(max-width:700px){
+ #socials a{padding:18px 4px;gap:10px}
+ #socials a small{font-size:12px}
+ .channel-icon{width:21px;height:21px}
+ #socials a:after{font-size:16px}
+ .connections{grid-template-columns:1fr;gap:12px;margin-top:34px}
+ .connections a{min-height:128px;gap:10px}
+ #comunidad h2 em{display:block;margin-top:5px}
+}
+@media(max-width:355px){#socials a small{display:none}#socials a:after{margin-left:auto}}
+.paused #comunidad a,.paused #comunidad a span,.paused #comunidad a .channel-icon{animation:none}
+.paused #comunidad .connections a:is(:hover,:focus-visible,:active){transform:none}

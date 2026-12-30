@@ -1,0 +1,63 @@
+.panorama{padding-bottom:0}
+#memory{overflow:visible;padding:0;background:#000}
+#viaje{margin:0;height:440svh;background:linear-gradient(#000 86%,#061323)}
+.night-frame{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+#windows{position:absolute;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 47%,#112139,transparent 68%);mask-image:linear-gradient(transparent,#000 15%,#000 83%,transparent)}
+.night-clock,.night-copy{position:absolute;inset-inline:0;text-align:center;pointer-events:none}
+.night-clock{top:10%;font:500 11px var(--sans);letter-spacing:.21em;text-transform:uppercase;color:#b5d0ee}
+.night-clock time{display:block;margin-top:10px;font:400 clamp(15px,2.4svh,24px) monospace;letter-spacing:.11em;color:white}
+.night-section{display:block;margin-bottom:16px;font-size:10px;letter-spacing:.16em;color:#abcde6}
+.night-copy{top:70%;height:25%;display:grid;place-items:center}
+.night-copy>*{grid-area:1/1;opacity:0;font:650 clamp(24px,min(4.4vw,6svh),80px)/1.09 var(--sans);text-transform:none;letter-spacing:-.047em;color:white;text-shadow:0 2px 20px #000,0 0 40px #000}
+.night-copy em{font:italic 400 1.07em/1.14 var(--italic);color:#c7e2ff}
+.paused #night-title{opacity:1}
+@media(max-height:430px){.night-clock{top:4%}.night-copy>*{font-size:20px}}
+#interiors{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;mask-image:radial-gradient(ellipse 72% 58% at 50% 43%,black 28%,transparent 100%)}
+.night-clock,.night-copy{z-index:2}
+
+.night-question{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;font:900 min(18vw,32svh) Arial,sans-serif;color:transparent}
+.paused .night-question{display:none}
+
+html:not(.paused) .word-ready #night-title em{display:none}
+.paused #night-title em{display:block}
+
+/* The soft backing follows each caption's opacity and translation. */
+.night-copy>*{position:relative;isolation:isolate;max-width:94vw;text-shadow:0 2px 5px #000,0 0 16px #000}
+.night-copy>*::before{
+ content:"";position:absolute;z-index:-1;inset:-.85em -1.4em;
+ background:radial-gradient(ellipse closest-side,#01050bf7 12%,#01050bde 57%,transparent 100%);
+}
+.night-copy em{color:#e0efff}
+
+/* Typography stays readable while the camera pulls away from the facades. */
+.night-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#02060b88,transparent 25%,transparent 58%,#02060bd9 89%,#02060b),linear-gradient(90deg,#02060b88,transparent 22%,transparent 78%,#02060b88)}
+.night-clock{top:clamp(94px,13svh,150px);left:auto;right:var(--pad);text-align:right}
+.night-copy{top:72%;height:23%;padding:0 6vw}
+.night-copy>*{font-size:clamp(30px,3.8vw,68px);line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.night-copy>*::before{inset:-.7em -1em;background:radial-gradient(ellipse,#02060bf5 25%,#02060bbf 60%,transparent 75%)}
+/* The particle word occupies the center; the final caption stays above it. */
+html:not(.paused) .word-ready #night-title::before{content:none}
+html:not(.paused) .word-ready #night-title{
+ position:absolute;grid-area:auto;left:50%;width:max-content;white-space:nowrap;
+ font:italic 400 clamp(22px,min(6.4vw,5svh),52px)/1.12 var(--italic);
+ letter-spacing:-.025em;color:#daebff;text-shadow:0 2px 9px #000b
+}
+#interiors{mask-image:linear-gradient(transparent 8%,#000 24%,#000 67%,transparent 88%)}
+html:not(.paused) #night-title em{font-size:.8em;margin-top:.16em}
+@media(min-width:1500px){.night-copy>*{font-size:clamp(52px,3.6vw,80px)}}
+@media(max-width:700px){
+ .night-clock{top:93px;font-size:10px;letter-spacing:.08em}
+ .night-clock time{font-size:15px}
+ .night-copy{top:73%;height:22%}
+ .night-copy>*{font-size:clamp(28px,7.2vw,42px)}
+}
+@media(max-height:540px){
+ .night-clock{top:80px}
+ .night-copy>*{font-size:clamp(21px,5svh,30px)}
+}
+/* Pausing keeps the complete original story readable in its natural order. */
+.paused #viaje{height:auto}
+.paused .night-frame{height:auto;min-height:100svh;padding:170px var(--pad) 72px}
+.paused .night-copy{position:relative;inset:auto;height:auto;padding:0;display:flex;flex-direction:column;gap:32px}
+.paused .night-copy>*,.paused .night-copy p{display:block;opacity:1!important;transform:none!important;filter:none!important;max-width:100%;margin:0}
+.paused .night-copy #night-title em{display:block}
