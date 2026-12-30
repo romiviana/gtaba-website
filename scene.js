@@ -47,9 +47,10 @@
   const portrait=w<=h
   const extent=w*(portrait?1.55:.89)
   view=[extent/w,extent/h,portrait?.08:.52,portrait?.42:.04]
-  const scale=Math.min(Math.max(devicePixelRatio,2),(gl?2304:1620)/Math.max(1,c.clientWidth,c.clientHeight))
-  c.width=Math.round(c.clientWidth*scale)
-  c.height=Math.round(c.clientHeight*scale)
+  const scale=Math.min(devicePixelRatio,2,(gl?2304:1620)/Math.max(1,w,h))
+  const width=Math.round(w*scale),height=Math.round(h*scale)
+  if(c.width!==width)c.width=width
+  if(c.height!==height)c.height=height
   gl?.viewport(0,0,c.width,c.height)
   schedule()
  }

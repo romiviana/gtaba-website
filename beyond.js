@@ -27,10 +27,12 @@
  function outlinePath(rings){
   const path=new Path2D()
   for(const ring of rings){
-   ring.forEach((point,i)=>{
-    const [x,y]=project(point)
-    if(i)path.lineTo(x,y)
-    else path.moveTo(x,y)
+   const points=ring.map(project)
+   const first=[(points.at(-1)[0]+points[0][0])/2,(points.at(-1)[1]+points[0][1])/2]
+   path.moveTo(...first)
+   points.forEach((point,i)=>{
+    const next=points[(i+1)%points.length]
+    path.quadraticCurveTo(...point,(point[0]+next[0])/2,(point[1]+next[1])/2)
    })
    path.closePath()
   }
